@@ -201,8 +201,7 @@
 
 .portrait img {
   object-fit: cover;
-  object-position: center 20%;
-  mix-blend-mode: multiply;
+  object-position: center top;
 }
 
 .provider figcaption > :first-child {

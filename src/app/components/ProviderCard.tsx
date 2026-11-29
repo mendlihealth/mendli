@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PROVIDER_PORTRAIT } from "../constants";
 import styles from "./HomeContent.module.css";
 
 export function ProviderCard() {
@@ -6,7 +7,7 @@ export function ProviderCard() {
     <figure className={styles.provider}>
       <div className={styles.portrait}>
         <Image
-          src="/jenna-toupin.jpg"
+          src={PROVIDER_PORTRAIT}
           alt="Jenna Toupin, Board-Certified Family Nurse Practitioner"
           fill
           sizes="(max-width: 480px) 90vw, 420px"

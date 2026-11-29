@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant, Hanken_Grotesk } from "next/font/google";
-import { FAQS, REVIEWS, SITE_URL, VISIT_STEPS } from "./constants";
+import { FAQS, PROVIDER_PORTRAIT, REVIEWS, SITE_URL, VISIT_STEPS } from "./constants";
 import "./globals.css";
 
 const cormorant = Cormorant({
@@ -289,7 +289,7 @@ const jsonLd = {
       },
       image: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/jenna-headshot.png`,
+        url: `${SITE_URL}${PROVIDER_PORTRAIT}`,
       },
       knowsAbout: [
         "Functional Medicine",
