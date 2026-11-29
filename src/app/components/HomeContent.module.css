@@ -1,12 +1,12 @@
 .content {
-  --background: #fbf3ee;
+  --background: rgb(var(--mendli-linen-rgb));
   --paper: #fffbf8;
   --blush: #f6dfda;
-  --text: #3a1c2a;
+  --text: rgb(var(--mendli-plum-rgb));
   --muted: #5b3f4a;
   --detail: #4a2f3b;
   --border: #e6d2cb;
-  --accent: #8c2f4b;
+  --accent: rgb(var(--mendli-rose-rgb));
   --note: #b8455e;
   --focus-ring: var(--accent);
   --display: var(--font-home-serif), Georgia, serif;
@@ -71,7 +71,7 @@
 }
 
 .dark {
-  --background: #43192c;
+  --background: var(--mendli-burgundy);
   --text: #fcefea;
   --muted: #ebd5d3;
   --subtle: #c9a9b0;
