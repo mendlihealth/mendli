@@ -1,140 +1,204 @@
-/* ─── Shared constants used across server and client components ─── */
-
+export const CONTACT_EMAIL = "jenna@mendlihealth.com";
 export const MAILTO =
-  "mailto:jenna@mendlihealth.com?subject=New%20Appointment&body=Hi%20Jenna%2C%0A%0AI%E2%80%99d%20love%20to%20book%20an%20appointment%20with%20you.%20Looking%20forward%20to%20getting%20started%20on%20my%20health%20journey.%0A%0AThank%20you!";
+  `mailto:${CONTACT_EMAIL}?subject=New%20Appointment&body=Hi%20Jenna%2C%0A%0AI%E2%80%99d%20love%20to%20book%20an%20appointment%20with%20you.%20Looking%20forward%20to%20getting%20started%20on%20my%20health%20journey.%0A%0AThank%20you!`;
 
 export const SITE_URL = "https://mendlihealth.com";
 
-/* ─── FAQ data: imported by FaqSection component AND layout.tsx schema ─── */
 export const FAQS = [
-  /* ── Practice / Logistics ── */
+  {
+    q: "Do you take insurance?",
+    a:
+      "Mendli is currently out of network with all insurance plans. This model allows Jenna to spend 60 to 90 minutes with you instead of 12, without the limits that insurance-based practices face. You receive a superbill after each visit that you can submit to your insurer for possible reimbursement, and HSA and FSA cards are accepted.",
+  },
   {
     q: "Do you have a physical location?",
-    a: "All Mendli visits are currently virtual — available to patients nationwide. This allows me to serve patients wherever they are, without geographic limitations. If you'd like to learn more about how virtual visits work, just let me know when you book.",
+    a:
+      "All Mendli visits are currently virtual, held over secure video, and available to patients nationwide. Lab orders are sent to your nearest lab draw center, and Jenna reviews the results with you in detail at your follow-up visit.",
   },
   {
     q: "Do you offer primary care?",
-    a: "Yes — I'm a Board-Certified Family Nurse Practitioner, and primary care is what I trained in. I grew up around it, too; my dad was a Family Physician. I plan to offer a dedicated primary care package alongside functional health services in the future.",
+    a:
+      "Yes. Jenna is a Board-Certified Family Nurse Practitioner and primary care is what she trained in. She plans to offer a dedicated primary care package alongside functional health services in the future.",
   },
   {
-    q: "Do you take insurance?",
-    a: "Mendli is currently out-of-network with all insurance plans. This model allows me to spend 60–90 minutes with you instead of 12 — without the limitations insurance-based practices face. I provide superbills after each visit that you can submit to your insurer for potential reimbursement, and I accept HSA and FSA cards.",
+    q: "What is included with the concierge membership?",
+    a:
+      "The membership costs $50 per month and includes secure messaging between visits, priority scheduling and direct access to Jenna. It is required because continuity is how functional health works, and your care does not stop between appointments.",
   },
-  {
-    q: "What's included with the Concierge Membership?",
-    a: "Your membership ($50/month) includes secure messaging between visits, priority scheduling, and direct access to Jenna. Think of it as always having someone who truly knows your full health picture just a message away. It's required because continuity is how functional health actually works — your care doesn't stop between appointments.",
-  },
-  /* ── High-intent search-targeted FAQs ── */
   {
     q: "What is functional medicine?",
-    a: "Functional medicine is a patient-centered approach that identifies and addresses the root causes of disease rather than treating symptoms in isolation. Instead of asking 'what medication covers this symptom,' we ask 'why is this symptom happening in the first place?' At Mendli, this means 60–90 minute consultations, advanced diagnostic labs that go far beyond standard bloodwork, and personalized care plans built around your unique biology, lifestyle, and health history.",
+    a:
+      "Functional medicine is a patient-centered approach that identifies and addresses the root causes of disease instead of treating symptoms in isolation. At Mendli this means 60 to 90 minute consultations, advanced diagnostic labs and a care plan built around your biology, lifestyle and health history. Conventional visits typically last 12 to 15 minutes and treat symptoms with medication.",
   },
   {
-    q: "How is functional medicine different from conventional medicine?",
-    a: "Conventional medicine typically treats symptoms with medication in 12–15 minute visits. Functional medicine starts with your full health timeline and uses advanced diagnostics — comprehensive thyroid panels, gut microbiome testing, hormone metabolites, inflammatory markers — to find the underlying cause. At Mendli, your initial visit is 90 minutes. I look at how your body's systems interact, rather than treating each symptom in a silo.",
+    q: "Which lab tests might be ordered?",
+    a:
+      "Depending on your symptoms, Jenna may order comprehensive thyroid panels, advanced hormone testing, organic acids tests, gut microbiome analysis, food sensitivity panels, adrenal stress profiles, nutrient deficiency panels, inflammatory markers like hs-CRP and metabolic assessments that include insulin resistance markers. Every panel is chosen for your symptoms and history.",
   },
   {
-    q: "What lab tests does a functional medicine practitioner order?",
-    a: "At Mendli, labs go far beyond standard bloodwork. Depending on your symptoms, I may order comprehensive thyroid panels (including antibodies and reverse T3), advanced hormone testing, organic acids tests, gut microbiome analysis, food sensitivity panels, adrenal stress profiles, nutrient deficiency panels, inflammatory markers like hs-CRP, and metabolic health assessments including insulin resistance markers. Every panel is selected based on your specific symptoms and health history — never a one-size-fits-all panel.",
-  },
-  {
-    q: "How long does it take to see results with functional medicine?",
-    a: "Most patients begin noticing meaningful shifts within 4–8 weeks of starting their personalized protocol. Some changes — like improved energy, better sleep, and reduced brain fog — can happen within the first 2–3 weeks. Deeper systemic issues like hormonal rebalancing, gut healing, or autoimmune management typically show significant progress within 3–6 months. We track progress with follow-up labs and regular check-ins so you can see objective improvement, not just feel it.",
+    q: "How long does it take to see results?",
+    a:
+      "Most patients begin noticing meaningful shifts within 4 to 8 weeks of starting their protocol. Deeper issues like hormonal rebalancing, gut healing or autoimmune management typically show significant progress within 3 to 6 months. Progress is tracked with follow-up labs and regular check-ins.",
   },
   {
     q: "Is functional medicine evidence-based?",
-    a: "Absolutely. Functional medicine combines peer-reviewed research with clinical experience and advanced diagnostics. The labs I order, the supplements I recommend, and the protocols I build are all grounded in published research. The difference isn't whether the science is used — it's how deeply it's applied. Conventional care often stops at 'your labs are normal.' Functional medicine reads those same labs through a narrower lens, comparing your results against optimal ranges rather than just population averages.",
-  },
-  {
-    q: "Can I see a functional medicine practitioner virtually?",
-    a: "Yes — and virtual care is actually ideal for functional medicine. At Mendli, all visits are conducted via secure video. Lab orders are sent to your nearest lab draw center, and results are reviewed in detail during your follow-up visit. The virtual model means you get access to specialized functional medicine care no matter where you are in the United States, without the travel or wait times of in-person practice.",
+    a:
+      "Yes. The labs Jenna orders, the supplements she recommends and the protocols she builds are grounded in published research. Functional medicine reads the same labs against optimal ranges, where conventional care compares them only with population averages.",
   },
 ];
 
-/* ─── Conditions we investigate — displayed on page + used in schema ─── */
 export const CONDITIONS = [
   {
-    name: "Thyroid & Hashimoto's",
+    label: "Thyroid",
+    name: "Thyroid and Hashimoto's",
     description:
-      "The most under-diagnosed and under-treated condition in America. Standard panels miss it. We don't.",
+      "Thyroid problems are often missed by standard panels. Jenna orders comprehensive thyroid panels that include antibodies and reverse T3.",
     signs: [
       "Persistent fatigue despite sleeping enough",
       "Unexplained weight gain or difficulty losing weight",
-      "Hair thinning, dry skin, or brittle nails",
+      "Hair thinning, dry skin or brittle nails",
       "Feeling cold when others are comfortable",
       "Brain fog and poor concentration",
     ],
-    icon: "thyroid",
-    schemaName: "Hashimoto's Thyroiditis",
   },
   {
-    name: "Gut Health & Digestion",
+    label: "Gut health",
+    name: "Gut health and digestion",
     description:
-      "Your gut is connected to everything — immunity, mood, hormones, and energy. Let's find out what's really going on.",
+      "Your gut is connected to immunity, mood, hormones and energy. Testing shows what is really going on there.",
     signs: [
-      "Bloating, gas, or abdominal discomfort after meals",
-      "Irregular bowel movements (IBS-like symptoms)",
+      "Bloating, gas or abdominal discomfort after meals",
+      "Irregular bowel movements with IBS-like symptoms",
       "Food sensitivities that seem to multiply",
-      "Skin issues like acne, eczema, or rosacea",
+      "Skin issues like acne, eczema or rosacea",
       "Frequent infections or weakened immunity",
     ],
-    icon: "gut",
-    schemaName: "Irritable Bowel Syndrome",
   },
   {
-    name: "Hormonal Imbalance",
+    label: "Hormones",
+    name: "Hormonal imbalance",
     description:
-      "From PCOS to perimenopause to estrogen dominance — hormones affect every system. We test what others skip.",
+      "Hormones affect every system in the body. This covers PCOS, perimenopause and estrogen dominance, with testing that other practices skip.",
     signs: [
       "Irregular or painful menstrual cycles",
-      "Mood swings, anxiety, or depression",
+      "Mood swings, anxiety or depression",
       "Low libido or sexual dysfunction",
       "Perimenopause or early menopause symptoms",
-      "Acne, facial hair, or PCOS-related symptoms",
+      "Acne, facial hair or PCOS-related symptoms",
     ],
-    icon: "hormones",
-    schemaName: "Hormonal Disorders",
   },
   {
-    name: "Chronic Fatigue & Low Energy",
+    label: "Fatigue",
+    name: "Chronic fatigue and low energy",
     description:
-      "If you've been told 'your labs are normal' but you're still exhausted — there's a reason your body is whispering.",
+      "If you have been told that your labs are normal and you are still exhausted, there is a reason, and it can be found.",
     signs: [
-      "Exhaustion that doesn't improve with rest",
+      "Exhaustion that does not improve with rest",
       "Needing caffeine to function through the day",
       "Crashing in the afternoon despite eating well",
-      "Feeling 'wired but tired' at night",
+      "Feeling wired but tired at night",
       "Post-exertional malaise or exercise intolerance",
     ],
-    icon: "fatigue",
-    schemaName: "Chronic Fatigue Syndrome",
   },
   {
-    name: "Brain Fog & Cognitive Issues",
+    label: "Brain fog",
+    name: "Brain fog and cognitive issues",
     description:
-      "Poor focus, memory lapses, and mental sluggishness aren't just stress — they're symptoms with identifiable causes.",
+      "Poor focus, memory lapses and mental sluggishness are symptoms with identifiable causes. They are more than stress.",
     signs: [
       "Difficulty concentrating or completing tasks",
       "Forgetting words mid-sentence",
-      "Feeling mentally 'cloudy' or slow",
+      "Feeling mentally cloudy or slow",
       "Poor short-term memory",
       "Difficulty making decisions",
     ],
-    icon: "brain",
-    schemaName: "Cognitive Dysfunction",
   },
   {
-    name: "Autoimmune Conditions",
+    label: "Autoimmune",
+    name: "Autoimmune conditions",
     description:
-      "When your immune system attacks your own tissue, we look for the environmental and biological triggers driving it.",
+      "When your immune system attacks your own tissue, Jenna looks for the environmental and biological triggers that are driving it.",
     signs: [
-      "Joint pain, swelling, or stiffness",
+      "Joint pain, swelling or stiffness",
       "Skin rashes or unexplained inflammation",
       "Multiple food or chemical sensitivities",
       "Fatigue alongside elevated inflammatory markers",
       "Family history of autoimmune disease",
     ],
-    icon: "autoimmune",
-    schemaName: "Autoimmune Disease",
+  },
+];
+
+export const REVIEWS = [
+  {
+    quote:
+      "For three years, every doctor told me my labs were fine. Jenna asked questions no one had ever thought to ask. Three months later, real answers, and my energy back.",
+    name: "Sarah M.",
+    topic: "Chronic fatigue",
+    since: "Patient since 2023",
+  },
+  {
+    quote:
+      "I'd given up on finding someone who'd actually listen. Jenna spent 90 minutes with me on the first call. Nobody does that.",
+    name: "Rachel T.",
+    topic: "Hormonal imbalance",
+    since: "Patient since 2024",
+  },
+  {
+    quote:
+      "The level of detail in the lab work alone was worth it. She found things three other doctors missed.",
+    name: "Mark D.",
+    topic: "Gut health",
+    since: "Patient since 2023",
+  },
+];
+
+export const VISIT_STEPS = [
+  {
+    title: "You book your visit",
+    description:
+      "You schedule your 90-minute initial assessment. Before you meet, you receive intake forms and a detailed health timeline questionnaire.",
+  },
+  {
+    title: "Jenna assesses the whole picture",
+    description:
+      "You meet by secure video to review your history, symptoms and goals. Jenna then orders the functional labs that matter for your case, sent to the lab draw center nearest you.",
+  },
+  {
+    title: "You get your roadmap",
+    description:
+      "Your lab results become a personalized protocol that covers nutrition, supplements and lifestyle changes, with regular follow-ups to track real progress.",
+  },
+];
+
+export const SERVICES = [
+  {
+    title: "Advanced lab orders",
+    description:
+      "Functional panels for thyroid, hormones, gut markers, metabolic health and inflammatory markers.",
+  },
+  {
+    title: "Supplement protocols",
+    description:
+      "Evidence-based recommendations matched to your labs and symptoms, limited to what your body needs.",
+  },
+  {
+    title: "Personalized care plans",
+    description:
+      "Nutrition, lifestyle, supplements and follow-up in one roadmap built around your data and your life.",
+  },
+  {
+    title: "Concierge access",
+    description:
+      "Secure messaging between visits for questions about supplements, labs or how you are feeling.",
+  },
+  {
+    title: "Root-cause investigation",
+    description:
+      "Gut health, hormones, thyroid, adrenals, autoimmunity and chronic fatigue, traced back to where they start.",
+  },
+  {
+    title: "Collaborative care",
+    description:
+      "Jenna coordinates with your existing providers when it is needed, so your health team works as a team.",
   },
 ];

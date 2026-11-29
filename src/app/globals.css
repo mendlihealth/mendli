@@ -187,6 +187,14 @@ a {
   transition: filter .3s ease;
 }
 
+.nav.dark-zone .nav-logo {
+  filter: invert(1);
+}
+
+.nav.dark-zone .nav-cta {
+  border-color: rgba(249, 245, 237, .42);
+}
+
 /* ── Capsule ── */
 .nav-capsule {
   display: inline-flex;

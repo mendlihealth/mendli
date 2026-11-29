@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant, Hanken_Grotesk } from "next/font/google";
+import { FAQS, REVIEWS, SITE_URL, VISIT_STEPS } from "./constants";
 import "./globals.css";
 
 const cormorant = Cormorant({
@@ -18,7 +19,6 @@ const hanken = Hanken_Grotesk({
 });
 
 /* ─── SEO: Metadata ─── */
-const SITE_URL = "https://mendlihealth.com";
 const TITLE = "Mendli Health — Jenna Toupin, FNP | Functional Health Care";
 const DESCRIPTION =
   "Functional health care for people tired of being told everything looks normal. Advanced labs, unhurried 60–90 minute visits, and real answers — virtually, nationwide. Founded by Jenna Toupin, Board-Certified Family Nurse Practitioner.";
@@ -184,103 +184,11 @@ const jsonLd = {
       sameAs: [
         "https://www.welli.com/care/provider/1902659063",
       ],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "5",
-        reviewCount: "8",
-        bestRating: "5",
-        worstRating: "1",
-      },
-      review: [
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Sarah M." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "For three years, every doctor told me my labs were fine. Jenna asked questions no one had ever thought to ask. Three months later — real answers, and my energy back.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Rachel T." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "I'd given up on finding someone who'd actually listen. Jenna spent 90 minutes with me on the first call. Nobody does that.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Mark D." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "The level of detail in the lab work alone was worth it. She found things three other doctors missed.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "James W." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "My gut issues were 'all in my head' according to my last doctor. Jenna ran the right panels and found the root cause in weeks.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Priya S." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "The concierge model is incredible. Having direct access to your practitioner between visits changes everything about how I manage my health.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Chris L." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "Worth every penny. I've spent more on specialists who did less in a year than Jenna did in one visit.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Nicole B." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "Jenna changed my relationship with my health. I went from anxious and confused to empowered and informed.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Danielle R." },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "She doesn't just treat symptoms — she explains the why behind everything. I finally understand my own body.",
-        },
-      ],
+      review: REVIEWS.map(({ name, quote }) => ({
+        "@type": "Review",
+        author: { "@type": "Person", name },
+        reviewBody: quote,
+      })),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Mendli Health Services",
@@ -448,7 +356,7 @@ const jsonLd = {
       ],
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["h1", "h2", "[data-geo]", ".hero-center", ".about-story", ".cta-in", "noscript div p"],
+        cssSelector: ["h1", "h2", "[data-geo]", ".hero-center"],
       },
     },
 
@@ -481,95 +389,18 @@ const jsonLd = {
       "@type": "SiteNavigationElement",
       name: "Book a Consultation",
       description: "Schedule a 90-minute initial assessment with Jenna Toupin, FNP-BC. Virtual appointments available nationwide.",
-      url: `${SITE_URL}/#pricing`,
+      url: `${SITE_URL}/#book`,
     },
 
     /* ── FAQPage ── */
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What is functional medicine?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Functional medicine is a patient-centered approach that identifies and addresses the root causes of disease rather than treating symptoms in isolation. At Mendli, this means 60–90 minute consultations, advanced diagnostic labs that go far beyond standard bloodwork, and personalized care plans built around your unique biology, lifestyle, and health history.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How is functional medicine different from conventional medicine?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Conventional medicine typically treats symptoms with medication in 12–15 minute visits. Functional medicine starts with your full health timeline and uses advanced diagnostics — comprehensive thyroid panels, gut microbiome testing, hormone metabolites, inflammatory markers — to find the underlying cause. At Mendli, your initial visit is 90 minutes.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What lab tests does a functional medicine practitioner order?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "At Mendli, labs go far beyond standard bloodwork. Depending on your symptoms, I may order comprehensive thyroid panels (including antibodies and reverse T3), advanced hormone testing, organic acids tests, gut microbiome analysis, food sensitivity panels, adrenal stress profiles, nutrient deficiency panels, inflammatory markers like hs-CRP, and metabolic health assessments.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you have a physical location?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "All Mendli visits are currently virtual — available to patients nationwide. This allows specialized functional medicine care to reach patients wherever they are, without geographic limitations.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you take insurance?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Mendli is currently out-of-network with all insurance plans. This allows 60–90 minute visits without insurance limitations. Superbills are provided after each visit for potential reimbursement. HSA and FSA cards are accepted.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How long does it take to see results with functional medicine?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Most patients begin noticing meaningful shifts within 4–8 weeks of starting their personalized protocol. Deeper systemic issues like hormonal rebalancing, gut healing, or autoimmune management typically show significant progress within 3–6 months. Progress is tracked with follow-up labs and regular check-ins.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is functional medicine evidence-based?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Absolutely. Functional medicine combines peer-reviewed research with clinical experience and advanced diagnostics. The labs ordered, supplements recommended, and protocols built are all grounded in published research. Functional medicine reads labs through a narrower lens, comparing results against optimal ranges rather than just population averages.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I see a functional medicine practitioner virtually?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes — and virtual care is ideal for functional medicine. At Mendli, all visits are conducted via secure video. Lab orders are sent to your nearest lab draw center, and results are reviewed in detail during follow-up visits. The virtual model means access to specialized care no matter where you are in the United States. You can also find Jenna's verified provider profile on Welli at welli.com/care/provider/1902659063.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What's included with the Concierge Membership?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "The membership ($50/month) includes secure messaging between visits, priority scheduling, and direct access to Jenna. Continuity is central to how functional health works.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you offer primary care?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes — Jenna is a Board-Certified Family Nurse Practitioner, and primary care is what she trained in. A dedicated primary care package is planned alongside functional health services in the future.",
-          },
-        },
-      ],
+      mainEntity: FAQS.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
     },
 
     /* ── HowTo — Getting Started ── */
@@ -577,28 +408,13 @@ const jsonLd = {
       "@type": "HowTo",
       "@id": `${SITE_URL}/#howto`,
       name: "How to Get Started with Functional Medicine at Mendli Health",
-      description:
-        "Three simple steps from confusion to clarity with Mendli Health's functional medicine approach.",
-      step: [
-        {
-          "@type": "HowToStep",
-          name: "Book Your Visit",
-          text: "Schedule your 90-minute initial assessment. You'll receive intake forms and a detailed health timeline questionnaire before we meet.",
-          position: 1,
-        },
-        {
-          "@type": "HowToStep",
-          name: "Deep Assessment",
-          text: "We meet virtually for a thorough review of your full history, symptoms, and goals — then I order the functional labs that actually matter.",
-          position: 2,
-        },
-        {
-          "@type": "HowToStep",
-          name: "Your Roadmap",
-          text: "Lab results become a personalized protocol: nutrition, supplements, lifestyle shifts, and regular follow-ups to track real progress.",
-          position: 3,
-        },
-      ],
+      description: "What happens after you book your first visit with Mendli Health.",
+      step: VISIT_STEPS.map(({ title, description }, index) => ({
+        "@type": "HowToStep",
+        name: title,
+        text: description,
+        position: index + 1,
+      })),
     },
 
     /* ── BreadcrumbList — Site navigation ── */
@@ -628,7 +444,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 4,
           name: "Approach",
-          item: `${SITE_URL}/#approach`,
+          item: `${SITE_URL}/#how`,
         },
         {
           "@type": "ListItem",

@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { MAILTO } from "../constants";
 
-const SECTIONS = ["about", "what", "pricing", "faq"] as const;
+const SECTIONS = [
+  { id: "about", link: "about" },
+  { id: "investigates", link: "what" },
+  { id: "pricing", link: "pricing" },
+  { id: "faq", link: "faq" },
+] as const;
 
 function scrollTo(id: string) {
   document
@@ -17,71 +22,47 @@ export function InteractiveNav() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const lastY = useRef(0);
 
-  /* Nav scroll effect + scroll-spy for active section */
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const y = window.scrollY;
-          navRef.current?.classList.toggle("s", y > 40);
+    const darkSections = Array.from(document.querySelectorAll('[data-header-theme="dark"]'));
+    let frame = 0;
 
-          // Hide on scroll-down, show on scroll-up (mobile only)
-          const isMobile = window.innerWidth < 768;
-          if (isMobile && navRef.current) {
-            if (y > lastY.current && y > 100) {
-              navRef.current.classList.add("nav-hidden");
-            } else {
-              navRef.current.classList.remove("nav-hidden");
-            }
-          } else {
-            navRef.current?.classList.remove("nav-hidden");
-          }
-          lastY.current = y;
+    function handleScroll() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        const nav = navRef.current;
+        nav?.classList.toggle("s", y > 40);
+        nav?.classList.toggle(
+          "nav-hidden",
+          window.innerWidth < 768 && y > lastY.current && y > 100,
+        );
+        lastY.current = y;
 
-          // Scroll-spy: find which section is most visible
-          const ALL_IDS = ["about", "what", "pricing", "reviews", "how", "faq"];
-          const NAV_MAP: Record<string, string> = {
-            about: "about", what: "what", pricing: "pricing",
-            reviews: "pricing", how: "faq", faq: "faq",
-          };
-          let current: string | null = null;
-          for (const id of ALL_IDS) {
-            const el = document.getElementById(id);
-            if (el) {
-              const rect = el.getBoundingClientRect();
-              if (rect.top <= 200) current = NAV_MAP[id] ?? id;
-            }
-          }
-
-          // If near bottom of page, force last nav section active
-          const atBottom = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 100);
-          if (atBottom) current = "faq";
-
-          setActiveSection(current);
-          ticking = false;
+        const dark = darkSections.some((section) => {
+          const { top, bottom } = section.getBoundingClientRect();
+          return top <= 36 && bottom > 36;
         });
-        ticking = true;
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+        nav?.classList.toggle("dark-zone", dark);
 
-  /* Dark-zone detection — swap nav colors when over dark sections */
-  useEffect(() => {
-    const darkEls = document.querySelectorAll('[data-header-theme="dark"]');
-    if (darkEls.length === 0) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const anyDark = entries.some((e) => e.isIntersecting);
-        navRef.current?.classList.toggle("dark-zone", anyDark);
-      },
-      { rootMargin: "0px 0px -92% 0px", threshold: 0 }
-    );
-    darkEls.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+        let current: string | null = null;
+        for (const { id, link } of SECTIONS) {
+          const section = document.getElementById(id);
+          if (section && section.getBoundingClientRect().top <= 200) current = link;
+        }
+        const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 100;
+        setActiveSection(atBottom ? "faq" : current);
+      });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
