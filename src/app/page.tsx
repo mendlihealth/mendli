@@ -1,7 +1,7 @@
 import { HomeClosing, HomeContent } from "./components/HomeContent";
 import { InteractiveNav } from "./components/InteractiveNav";
 import { TypewriterText } from "./components/TypewriterText";
-import { MAILTO } from "./constants";
+import { MAILTO, SERVICE_AREA } from "./constants";
 
 export default function Home() {
   return (
@@ -16,7 +16,10 @@ export default function Home() {
 
       <main id="main-content">
         {/* ═══ HERO — Server-rendered with client typewriter ═══ */}
-        <header className="hero" aria-label="Welcome to Mendli Health — Functional Medicine, Virtually Nationwide">
+        <header
+          className="hero"
+          aria-label={`Welcome to Mendli Health — Virtual Functional Medicine in ${SERVICE_AREA}`}
+        >
           {/* Grain texture overlay */}
           <div className="hero-grain" aria-hidden="true" />
           {/* Morphing organic shape */}
@@ -36,8 +39,8 @@ export default function Home() {
             </h1>
             <p className="hero-p" data-geo="definition">
               Root-cause functional medicine with 60–90 minute visits, advanced
-              diagnostics, and a provider who actually listens. Virtual.
-              Nationwide.
+              diagnostics, and a provider who actually listens. Virtual visits
+              across {SERVICE_AREA}.
             </p>
             <div className="hero-actions">
               <a

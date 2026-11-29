@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { Cormorant, Hanken_Grotesk } from "next/font/google";
-import { FAQS, PROVIDER_PORTRAIT, REVIEWS, SITE_URL, VISIT_STEPS } from "./constants";
+import {
+  FAQS,
+  PROVIDER_PORTRAIT,
+  REVIEWS,
+  SERVICE_AREA,
+  SITE_URL,
+  VIRTUAL_CARE_DESCRIPTION,
+  VISIT_STEPS,
+} from "./constants";
 import "./globals.css";
 
 const cormorant = Cormorant({
@@ -21,7 +29,7 @@ const hanken = Hanken_Grotesk({
 /* ─── SEO: Metadata ─── */
 const TITLE = "Mendli Health — Jenna Toupin, FNP | Functional Health Care";
 const DESCRIPTION =
-  "Functional health care for people tired of being told everything looks normal. Advanced labs, unhurried 60–90 minute visits, and real answers — virtually, nationwide. Founded by Jenna Toupin, Board-Certified Family Nurse Practitioner.";
+  `${VIRTUAL_CARE_DESCRIPTION}. Advanced labs, unhurried 60–90 minute visits, and real answers for people tired of being told everything looks normal. Founded by Jenna Toupin, Board-Certified Family Nurse Practitioner.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -68,7 +76,7 @@ export const metadata: Metadata = {
     siteName: "Mendli Health",
     title: TITLE,
     description:
-      "Functional health care that listens, investigates, and gets to the root of what's really going on. Advanced labs, unhurried visits, and a provider who actually knows your case.",
+      `${VIRTUAL_CARE_DESCRIPTION}. Functional health care that listens, investigates, and gets to the root of what's really going on. Advanced labs, unhurried visits, and a provider who actually knows your case.`,
     images: [
       {
         url: "/mendli-logo-t.png",
@@ -84,7 +92,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description:
-      "Functional health care that listens, investigates, and gets to the root of what's really going on.",
+      `${VIRTUAL_CARE_DESCRIPTION}. Functional health care that listens, investigates, and gets to the root of what's really going on.`,
     images: ["/mendli-logo-t.png"],
   },
 
@@ -152,8 +160,8 @@ const jsonLd = {
         addressCountry: "US",
       },
       areaServed: {
-        "@type": "Country",
-        name: "United States",
+        "@type": "State",
+        name: SERVICE_AREA,
       },
       priceRange: "$$",
       email: "jenna@mendlihealth.com",
@@ -388,7 +396,7 @@ const jsonLd = {
     {
       "@type": "SiteNavigationElement",
       name: "Book a Consultation",
-      description: "Schedule a 90-minute initial assessment with Jenna Toupin, FNP-BC. Virtual appointments available nationwide.",
+      description: `Schedule a 90-minute initial assessment with Jenna Toupin, FNP-BC. Virtual visits across ${SERVICE_AREA}.`,
       url: `${SITE_URL}/#book`,
     },
 

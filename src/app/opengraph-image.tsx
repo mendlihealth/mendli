@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { VIRTUAL_CARE_DESCRIPTION } from "./constants";
 
 export const runtime = "edge";
 export const alt =
-  "Mendli Health — Functional Medicine by Jenna Toupin, FNP | Virtual Nationwide";
+  `Mendli Health — ${VIRTUAL_CARE_DESCRIPTION} with Jenna Toupin, FNP`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +45,6 @@ export default async function Image() {
             flexDirection: "column",
             alignItems: "center",
             position: "relative",
-            zIndex: 1,
           }}
         >
           {/* Brand name */}
@@ -65,6 +65,8 @@ export default async function Image() {
           {/* Headline */}
           <div
             style={{
+              display: "flex",
+              gap: 16,
               fontSize: 72,
               fontWeight: 300,
               color: "#3A2B20",
@@ -75,7 +77,7 @@ export default async function Image() {
               marginBottom: 24,
             }}
           >
-            Your health,{" "}
+            <span>Your health,</span>
             <span style={{ fontStyle: "italic", fontWeight: 400 }}>
               listened to.
             </span>
@@ -93,8 +95,7 @@ export default async function Image() {
               fontWeight: 400,
             }}
           >
-            Root-cause functional medicine · 60–90 min visits · Virtual
-            nationwide
+            {`${VIRTUAL_CARE_DESCRIPTION} · 60–90 min visits`}
           </div>
 
           {/* Practitioner */}

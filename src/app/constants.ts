@@ -4,6 +4,8 @@ export const MAILTO =
 
 export const SITE_URL = "https://mendlihealth.com";
 export const PROVIDER_PORTRAIT = "/jenna-toupin-portrait.jpg";
+export const SERVICE_AREA = "Indiana";
+export const VIRTUAL_CARE_DESCRIPTION = `Virtual functional medicine in ${SERVICE_AREA}`;
 
 export const FAQS = [
   {
@@ -14,7 +16,7 @@ export const FAQS = [
   {
     q: "Do you have a physical location?",
     a:
-      "All Mendli visits are currently virtual, held over secure video, and available to patients nationwide. Lab orders are sent to your nearest lab draw center, and Jenna reviews the results with you in detail at your follow-up visit.",
+      `All Mendli visits take place over secure video. You’ll need to be physically in ${SERVICE_AREA} at the time of your appointment. Lab orders are sent to your nearest lab draw center, and Jenna reviews the results with you in detail at your follow-up visit.`,
   },
   {
     q: "Do you offer primary care?",

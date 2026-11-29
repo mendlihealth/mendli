@@ -1,7 +1,15 @@
 import { ArrowRight, CornerLeftUp } from "lucide-react";
 import Image from "next/image";
 import { Fraunces, La_Belle_Aurore } from "next/font/google";
-import { CONTACT_EMAIL, MAILTO, REVIEWS, SERVICES, VISIT_STEPS } from "../constants";
+import {
+  CONTACT_EMAIL,
+  MAILTO,
+  REVIEWS,
+  SERVICE_AREA,
+  SERVICES,
+  VIRTUAL_CARE_DESCRIPTION,
+  VISIT_STEPS,
+} from "../constants";
 import { ConditionPicker } from "./ConditionPicker";
 import { FaqSection } from "./FaqSection";
 import { ProviderCard } from "./ProviderCard";
@@ -317,7 +325,10 @@ export function HomeClosing() {
         </p>
         <div className={styles.bookingActions}>
           <BookVisitLink />
-          <p>$300 / 90 minutes / by video, nationwide</p>
+          <div>
+            <p>$300 / 90 minutes / by video</p>
+            <p>Please plan to be in {SERVICE_AREA} for your video visit.</p>
+          </div>
         </div>
       </section>
       <footer className={`${styles.frame} ${styles.footer}`}>
@@ -335,7 +346,7 @@ export function HomeClosing() {
           <a href="#faq">Questions</a>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </nav>
-        <p>&copy; {new Date().getFullYear()} Mendli Health. Virtual, nationwide.</p>
+        <p>&copy; {new Date().getFullYear()} Mendli Health. {VIRTUAL_CARE_DESCRIPTION}.</p>
       </footer>
     </div>
   );
