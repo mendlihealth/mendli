@@ -3,7 +3,7 @@ export const MAILTO =
   `mailto:${CONTACT_EMAIL}?subject=New%20Appointment&body=Hi%20Jenna%2C%0A%0AI%E2%80%99d%20love%20to%20book%20an%20appointment%20with%20you.%20Looking%20forward%20to%20getting%20started%20on%20my%20health%20journey.%0A%0AThank%20you!`;
 
 export const SITE_URL = "https://mendlihealth.com";
-export const PROVIDER_PORTRAIT = "/jenna-toupin-portrait.jpg";
+export const PROVIDER_PORTRAIT = "/jenna-toupin-portrait-white.jpg";
 export const SERVICE_AREA = "Indiana";
 export const VIRTUAL_CARE_DESCRIPTION = `Virtual functional medicine in ${SERVICE_AREA}`;
 

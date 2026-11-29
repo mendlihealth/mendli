@@ -206,7 +206,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 240px 240px 20px 20px;
-  background: var(--sand);
+  background: #fff;
 }
 
 .portrait img {
