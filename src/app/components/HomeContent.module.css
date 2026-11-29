@@ -1,13 +1,13 @@
 .content {
-  --background: rgb(var(--mendli-linen-rgb));
-  --paper: #fffbf8;
-  --blush: #f6dfda;
-  --text: rgb(var(--mendli-plum-rgb));
-  --muted: #5b3f4a;
-  --detail: #4a2f3b;
-  --border: #e6d2cb;
-  --accent: rgb(var(--mendli-rose-rgb));
-  --note: #b8455e;
+  --background: rgb(var(--mendli-ivory-rgb));
+  --paper: #fffdf7;
+  --sage-tint: #e7ebdc;
+  --text: rgb(var(--mendli-olive-rgb));
+  --muted: #4d5746;
+  --detail: #3e4837;
+  --border: #d4d8c8;
+  --accent: #536344;
+  --note: #566747;
   --focus-ring: var(--accent);
   --display: var(--font-home-serif), Georgia, serif;
   --script: var(--font-home-script), cursive;
@@ -71,12 +71,12 @@
 }
 
 .dark {
-  --background: var(--mendli-burgundy);
-  --text: #fcefea;
-  --muted: #ebd5d3;
-  --subtle: #c9a9b0;
-  --border: #6a3a50;
-  --note: #f2a9b4;
+  --background: var(--mendli-dark-olive);
+  --text: rgb(var(--mendli-ivory-rgb));
+  --muted: #e1e6d8;
+  --subtle: #c4ceb8;
+  --border: #65735a;
+  --note: #dce6ba;
   --focus-ring: var(--note);
 
   background: var(--background);
@@ -124,7 +124,7 @@
 }
 
 .chartBar {
-  --segment-color: var(--blush);
+  --segment-color: var(--sage-tint);
   --segment-gap: 1.5px;
 
   height: 42px;
@@ -138,7 +138,7 @@
 }
 
 .chartRow:first-child .chartBar {
-  --segment-color: #e8899a;
+  --segment-color: #afbe8f;
 }
 
 .chartNote {
@@ -196,7 +196,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 240px 240px 20px 20px;
-  background: var(--blush);
+  background: var(--sage-tint);
 }
 
 .portrait img {
@@ -303,7 +303,7 @@
 }
 
 .conditionChoices button:hover {
-  background: var(--blush);
+  background: var(--sage-tint);
 }
 
 .conditionChoices button[aria-pressed="true"] {
@@ -387,7 +387,7 @@
   display: grid;
   gap: clamp(20px, 2.4vw, 32px);
   padding: clamp(24px, 3.4vw, 48px);
-  background: var(--blush);
+  background: var(--sage-tint);
   border-radius: 22px;
 }
 
@@ -417,7 +417,7 @@
   align-content: start;
   gap: 4px;
   padding-block: 13px;
-  border-top: 1px solid #ddb9b3;
+  border-top: 1px solid #c5ccb7;
 }
 
 .servicesList dt {
@@ -474,7 +474,7 @@
 }
 
 .dark .bookLink:hover {
-  background: var(--blush);
+  background: var(--sage-tint);
   color: var(--background);
 }
 
@@ -485,7 +485,7 @@
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--background);
-  box-shadow: 0 34px 60px -40px rgba(58, 28, 42, 0.4);
+  box-shadow: 0 34px 60px -40px rgb(var(--mendli-olive-rgb) / .4);
   transform: rotate(-0.8deg);
 }
 
@@ -508,7 +508,7 @@
   align-items: baseline;
   gap: 6px 24px;
   padding-block: 18px;
-  border-bottom: 1px dashed #c9aeb0;
+  border-bottom: 1px dashed #a4ad93;
 }
 
 .feeRows li:last-child {
@@ -567,7 +567,7 @@
   gap: 28px;
   padding: clamp(28px, 3.4vw, 48px);
   background: var(--accent);
-  color: #fcefea;
+  color: rgb(var(--mendli-ivory-rgb));
 }
 
 .featuredReview blockquote {
@@ -591,11 +591,11 @@
 }
 
 .review figcaption {
-  color: #7a5f69;
+  color: #606a56;
 }
 
 .featuredReview figcaption {
-  color: #f3d9d9;
+  color: #e3e9d9;
 }
 
 .faq {

@@ -1,6 +1,9 @@
 import { ImageResponse } from "next/og";
 import { VIRTUAL_CARE_DESCRIPTION } from "./constants";
 
+const olive = "#46533B";
+const ivory = "#F8F3EA";
+
 export const runtime = "edge";
 export const alt =
   `Mendli Health — ${VIRTUAL_CARE_DESCRIPTION} with Jenna Toupin, FNP`;
@@ -18,12 +21,12 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
-          background: "linear-gradient(145deg, #F9F5ED 0%, #EDE6D8 100%)",
+          background: `linear-gradient(145deg, ${ivory} 0%, #E7EBDD 100%)`,
           fontFamily: "Georgia, serif",
           position: "relative",
         }}
       >
-        {/* Subtle warm circle */}
+        {/* Subtle olive tint */}
         <div
           style={{
             position: "absolute",
@@ -34,7 +37,7 @@ export default async function Image() {
             height: 700,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(58,43,32,0.06) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(70,83,59,0.08) 0%, transparent 70%)",
           }}
         />
 
@@ -52,7 +55,7 @@ export default async function Image() {
             style={{
               fontSize: 28,
               fontWeight: 600,
-              color: "rgba(58,43,32,0.4)",
+              color: "rgba(70,83,59,0.7)",
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               marginBottom: 32,
@@ -69,7 +72,7 @@ export default async function Image() {
               gap: 16,
               fontSize: 72,
               fontWeight: 300,
-              color: "#3A2B20",
+              color: olive,
               lineHeight: 1.1,
               letterSpacing: "-0.03em",
               textAlign: "center",
@@ -87,7 +90,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: 24,
-              color: "rgba(58,43,32,0.55)",
+              color: "rgba(70,83,59,0.85)",
               textAlign: "center",
               maxWidth: 700,
               lineHeight: 1.5,
@@ -106,7 +109,7 @@ export default async function Image() {
               gap: 16,
               marginTop: 40,
               padding: "14px 28px",
-              background: "rgba(58,43,32,0.06)",
+              background: "rgba(70,83,59,0.08)",
               borderRadius: 100,
             }}
           >
@@ -115,11 +118,11 @@ export default async function Image() {
                 width: 40,
                 height: 40,
                 borderRadius: "50%",
-                background: "#3A2B20",
+                background: olive,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#F9F5ED",
+                color: ivory,
                 fontSize: 18,
                 fontWeight: 500,
               }}
@@ -136,7 +139,7 @@ export default async function Image() {
                 style={{
                   fontSize: 18,
                   fontWeight: 600,
-                  color: "#3A2B20",
+                  color: olive,
                   fontFamily: "system-ui, sans-serif",
                 }}
               >
@@ -145,7 +148,7 @@ export default async function Image() {
               <span
                 style={{
                   fontSize: 14,
-                  color: "rgba(58,43,32,0.5)",
+                  color: "rgba(70,83,59,0.78)",
                   fontFamily: "system-ui, sans-serif",
                 }}
               >
