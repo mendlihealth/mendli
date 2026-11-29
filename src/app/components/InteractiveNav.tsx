@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { MAILTO } from "../constants";
+import { BOOKING_URL } from "../constants";
 
 const SECTIONS = [
   { id: "about", link: "about" },
@@ -143,7 +143,7 @@ export function InteractiveNav() {
         </ul>
         <div className="nav-right">
           <a
-            href={MAILTO}
+            href={BOOKING_URL}
             className="nav-cta"
             title="Book a Functional Medicine Consultation"
           >

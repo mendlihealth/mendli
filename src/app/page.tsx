@@ -1,7 +1,7 @@
 import { HomeClosing, HomeContent } from "./components/HomeContent";
 import { InteractiveNav } from "./components/InteractiveNav";
 import { TypewriterText } from "./components/TypewriterText";
-import { MAILTO, SERVICE_AREA } from "./constants";
+import { BOOKING_URL, SERVICE_AREA } from "./constants";
 
 export default function Home() {
   return (
@@ -44,7 +44,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a
-                href={MAILTO}
+                href={BOOKING_URL}
                 className="btn btn-g"
                 title="Schedule Your First Functional Medicine Visit"
               >

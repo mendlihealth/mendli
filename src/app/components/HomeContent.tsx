@@ -2,8 +2,8 @@ import { ArrowRight, CornerLeftUp } from "lucide-react";
 import Image from "next/image";
 import { Fraunces, La_Belle_Aurore } from "next/font/google";
 import {
+  BOOKING_URL,
   CONTACT_EMAIL,
-  MAILTO,
   REVIEWS,
   SERVICE_AREA,
   SERVICES,
@@ -65,7 +65,7 @@ const fees = [
 
 function BookVisitLink() {
   return (
-    <a className={styles.bookLink} href={MAILTO}>
+    <a className={styles.bookLink} href={BOOKING_URL}>
       Book your first visit <ArrowRight size={17} aria-hidden="true" />
     </a>
   );
