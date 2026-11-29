@@ -1,6 +1,6 @@
 .content {
   --background: rgb(var(--mendli-ivory-rgb));
-  --paper: #fffdf7;
+  --paper: #fffdf8;
   --sage-tint: #e7ebdc;
   --text: rgb(var(--mendli-olive-rgb));
   --muted: #4d5746;
@@ -175,6 +175,16 @@
   line-height: 1.6;
 }
 
+.aboutSection {
+  --sand: #dcc4aa;
+  --muted: var(--detail);
+  --accent: var(--text);
+  --note: var(--text);
+  --border: #b49b82;
+
+  background: var(--sand);
+}
+
 .about {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr);
@@ -196,7 +206,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 240px 240px 20px 20px;
-  background: var(--sage-tint);
+  background: var(--sand);
 }
 
 .portrait img {

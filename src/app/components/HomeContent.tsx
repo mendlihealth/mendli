@@ -133,7 +133,11 @@ function VisitComparison() {
 
 function AboutJenna() {
   return (
-    <section id="about" className={styles.section} aria-label="About Jenna Toupin">
+    <section
+      id="about"
+      className={`${styles.section} ${styles.aboutSection}`}
+      aria-label="About Jenna Toupin"
+    >
       <div className={`${styles.frame} ${styles.about}`}>
         <ProviderCard />
         <div className={styles.bio}>
