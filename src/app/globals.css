@@ -4,6 +4,7 @@
   --sans: var(--font-sans), system-ui, sans-serif;
   --mendli-plum-rgb: 58 28 42;
   --mendli-linen-rgb: 251 243 238;
+  --mendli-mauve-rgb: 241 227 239;
   --mendli-rose-rgb: 140 47 75;
   --mendli-burgundy: #43192c;
 
@@ -218,7 +219,7 @@ a {
   gap: 2px;
   padding: 12px 12px;
   border-radius: 50px;
-  background: rgb(var(--mendli-linen-rgb) / .65);
+  background: rgb(var(--mendli-mauve-rgb) / .7);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgb(var(--mendli-plum-rgb) / .06);
@@ -485,7 +486,13 @@ a {
   position: relative;
   overflow: hidden;
   text-align: center;
-  background: var(--linen);
+  background-color: rgb(var(--mendli-mauve-rgb));
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, rgb(var(--mendli-mauve-rgb)) 76%, white),
+    rgb(var(--mendli-mauve-rgb)) 48%,
+    color-mix(in srgb, rgb(var(--mendli-mauve-rgb)) 88%, var(--mendli-burgundy))
+  );
 }
 
 /* Grain texture */
@@ -510,9 +517,9 @@ a {
   height: min(800px, 95vw);
   background: radial-gradient(
     circle at 45% 45%,
-    rgb(var(--mendli-rose-rgb) / .15),
-    rgb(var(--mendli-plum-rgb) / .08) 40%,
-    rgb(var(--mendli-plum-rgb) / .035) 65%,
+    rgb(var(--mendli-rose-rgb) / .19),
+    rgb(var(--mendli-plum-rgb) / .10) 40%,
+    rgb(var(--mendli-plum-rgb) / .04) 65%,
     transparent 80%
   );
   animation: morph 18s ease-in-out infinite;
@@ -629,7 +636,7 @@ a {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgb(var(--mendli-plum-rgb) / .10), rgb(var(--mendli-plum-rgb) / .035) 30%, transparent 60%);
+  background: radial-gradient(circle, rgb(var(--mendli-plum-rgb) / .13), rgb(var(--mendli-plum-rgb) / .05) 30%, transparent 60%);
   animation: rise 1.2s cubic-bezier(.22, 1, .36, 1) .05s both;
 }
 
