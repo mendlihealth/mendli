@@ -1,4 +1,4 @@
-import { ArrowRight, CornerLeftUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { Fraunces, La_Belle_Aurore } from "next/font/google";
 import {
@@ -13,6 +13,7 @@ import {
 import { ConditionPicker } from "./ConditionPicker";
 import { FaqSection } from "./FaqSection";
 import { ProviderCard } from "./ProviderCard";
+import { VisitChart } from "./VisitChart";
 import styles from "./HomeContent.module.css";
 
 const fraunces = Fraunces({
@@ -33,12 +34,6 @@ const laBelleAurore = La_Belle_Aurore({
 });
 
 const contentClass = `${styles.content} ${fraunces.variable} ${laBelleAurore.variable}`;
-
-const visitLengths = [
-  { label: "Typical conventional visit", minutes: 12 },
-  { label: "Mendli initial assessment", minutes: 90 },
-  { label: "Mendli follow-up session", minutes: 45 },
-];
 
 const fees = [
   {
@@ -72,8 +67,6 @@ function BookVisitLink() {
 }
 
 function VisitComparison() {
-  const fullLength = visitLengths[1].minutes;
-  const typicalVisitEnd = `${(visitLengths[0].minutes / fullLength) * 100}%`;
   return (
     <section
       id="visit"
@@ -82,43 +75,7 @@ function VisitComparison() {
       data-header-theme="dark"
     >
       <div className={`${styles.frame} ${styles.visit}`}>
-        <h2 id="visit-title" className={styles.title}>
-          A typical doctor&apos;s visit lasts about 12 minutes.{" "}
-          <em>Your first visit with Jenna lasts 90.</em>
-        </h2>
-        <figure className={styles.chart} aria-label="Visit length comparison">
-          {visitLengths.map(({ label, minutes }, index) => (
-            <div className={styles.chartRow} key={label}>
-              <div className={styles.chartLabel}>
-                <span>{label}</span>
-                <span>{minutes} min</span>
-              </div>
-              <div
-                className={styles.chartBar}
-                aria-hidden="true"
-                style={{
-                  width: `${(minutes / fullLength) * 100}%`,
-                  backgroundSize: `${100 / minutes}% 100%`,
-                }}
-              >
-                {index === 1 && (
-                  <span className={styles.chartMarker} style={{ insetInlineStart: typicalVisitEnd }} />
-                )}
-              </div>
-              {index === 1 && (
-                <div
-                  className={styles.chartNote}
-                  aria-hidden="true"
-                  style={{ marginInlineStart: typicalVisitEnd }}
-                >
-                  <CornerLeftUp size={24} strokeWidth={1.6} />
-                  <span>a typical visit would end here</span>
-                </div>
-              )}
-            </div>
-          ))}
-          <figcaption>Each cell is one minute.</figcaption>
-        </figure>
+        <VisitChart />
         <div className={styles.visitNotes}>
           <p>
             The extra time goes to your full health timeline. Jenna reviews your history,

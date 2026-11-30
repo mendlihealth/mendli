@@ -97,6 +97,13 @@
   max-width: 21ch;
 }
 
+.visitCounter {
+  display: inline-block;
+  min-width: 2.5ch;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: end;
+}
+
 .chart {
   display: grid;
   gap: 20px;
@@ -125,26 +132,65 @@
 
 .chartBar {
   --segment-color: var(--sage-tint);
+  --overlap-color: #afbe8f;
   --segment-gap: 1.5px;
+  --segment-mask: linear-gradient(
+    to right,
+    #000 calc(100% - var(--segment-gap)),
+    transparent 0
+  );
 
   position: relative;
   height: 42px;
   border-radius: 3px;
   background-image: linear-gradient(
     to right,
-    var(--segment-color) calc(100% - var(--segment-gap)),
+    rgb(231 235 220 / 12%) calc(100% - var(--segment-gap)),
     transparent 0
   );
   background-repeat: repeat-x;
+  background-size: var(--cell-width) 100%;
 }
 
 .chartRow:first-child .chartBar {
-  --segment-color: #afbe8f;
+  --segment-color: var(--overlap-color);
+}
+
+.chartFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--segment-color);
+  mask-image: var(--segment-mask);
+  mask-repeat: repeat-x;
+  mask-size: var(--cell-width) 100%;
+  clip-path: inset(0 calc(100% - var(--filled)) 0 0);
+}
+
+.assessmentBar {
+  --segment-color: #eef3d2;
+}
+
+.assessmentBar .chartFill {
+  background: linear-gradient(
+    to right,
+    var(--overlap-color) var(--typical-visit-end),
+    var(--segment-color) 0
+  );
+}
+
+.chartGlow {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline: var(--typical-visit-end) calc(100% - var(--filled));
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgb(220 230 186 / 38%);
 }
 
 .chartMarker {
   position: absolute;
   inset-block: 0;
+  inset-inline-start: var(--typical-visit-end);
   border-inline-start: 2px dashed var(--background);
   background: var(--segment-color);
   transform: translateX(-50%);
@@ -155,6 +201,7 @@
   align-items: center;
   gap: 6px;
   min-height: 40px;
+  margin-inline-start: var(--typical-visit-end);
   color: var(--note);
   font: 400 clamp(22px, 2vw, 26px) / 1 var(--script);
 }
