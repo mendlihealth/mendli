@@ -131,30 +131,6 @@ export const CONDITIONS = [
   },
 ];
 
-export const REVIEWS = [
-  {
-    quote:
-      "For three years, every doctor told me my labs were fine. Jenna asked questions no one had ever thought to ask. Three months later, real answers, and my energy back.",
-    name: "Sarah M.",
-    topic: "Chronic fatigue",
-    since: "Patient since 2023",
-  },
-  {
-    quote:
-      "I'd given up on finding someone who'd actually listen. Jenna spent 90 minutes with me on the first call. Nobody does that.",
-    name: "Rachel T.",
-    topic: "Hormonal imbalance",
-    since: "Patient since 2024",
-  },
-  {
-    quote:
-      "The level of detail in the lab work alone was worth it. She found things three other doctors missed.",
-    name: "Mark D.",
-    topic: "Gut health",
-    since: "Patient since 2023",
-  },
-];
-
 export const VISIT_STEPS = [
   {
     title: "You book your visit",

@@ -3,7 +3,6 @@ import { Cormorant, Hanken_Grotesk } from "next/font/google";
 import {
   FAQS,
   PROVIDER_PORTRAIT,
-  REVIEWS,
   SERVICE_AREA,
   SITE_URL,
   VIRTUAL_CARE_DESCRIPTION,
@@ -192,11 +191,6 @@ const jsonLd = {
       sameAs: [
         "https://www.welli.com/care/provider/1902659063",
       ],
-      review: REVIEWS.map(({ name, quote }) => ({
-        "@type": "Review",
-        author: { "@type": "Person", name },
-        reviewBody: quote,
-      })),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Mendli Health Services",

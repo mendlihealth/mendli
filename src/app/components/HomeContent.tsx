@@ -4,7 +4,6 @@ import { Fraunces, La_Belle_Aurore } from "next/font/google";
 import {
   BOOKING_URL,
   CONTACT_EMAIL,
-  REVIEWS,
   SERVICE_AREA,
   SERVICES,
   VIRTUAL_CARE_DESCRIPTION,
@@ -226,27 +225,6 @@ function Pricing() {
   );
 }
 
-function Reviews() {
-  return (
-    <section id="reviews" className={styles.section} aria-labelledby="reviews-title">
-      <div className={`${styles.frame} ${styles.stack}`}>
-        <h2 id="reviews-title" className={styles.title}>What patients <em>say</em></h2>
-        <div className={styles.reviews}>
-          {REVIEWS.map(({ quote, name, topic, since }, index) => (
-            <figure
-              key={name}
-              className={index === 0 ? styles.featuredReview : styles.review}
-            >
-              <blockquote>{quote}</blockquote>
-              <figcaption>{name} / {topic} / {since}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function HomeContent() {
   return (
     <div className={contentClass}>
@@ -271,7 +249,6 @@ export function HomeContent() {
       </section>
       <CareProcess />
       <Pricing />
-      <Reviews />
       <FaqSection />
     </div>
   );
