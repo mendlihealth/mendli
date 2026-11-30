@@ -508,7 +508,7 @@
 .careDiagramPlot {
   position: relative;
   width: min(100%, 320px);
-  height: clamp(150px, 15vw, 176px);
+  height: clamp(175px, 15vw, 194px);
   margin-inline: auto;
 }
 
@@ -529,14 +529,14 @@
   opacity: 0.6;
 }
 
-.careProviderLabel,
-.careMovingDot {
+.careProviderLabel {
+  --label-width: min(100%, 10em);
+
   position: absolute;
   top: var(--node-y);
-  left: var(--node-x);
-}
-
-.careProviderLabel {
+  left: clamp(calc(var(--label-width) / 2), var(--node-x), calc(100% - var(--label-width) / 2));
+  width: max-content;
+  max-width: var(--label-width);
   transform: translate(-50%, 7px);
   padding-inline: 2px;
   border-radius: 2px;
@@ -544,29 +544,27 @@
   color: var(--muted);
   font-size: clamp(11px, 1.1vw, 14px);
   line-height: 1.2;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
-.careProviderLabel::before,
+.careProviderDot,
 .careMovingDot {
+  position: absolute;
+  top: var(--node-y);
+  left: var(--node-x);
   width: 8px;
   height: 8px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
 }
 
-.careProviderLabel::before {
-  content: "";
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%);
+.careProviderDot {
   border: 1px solid var(--diagram-gray);
   background: var(--diagram-paper);
 }
 
 .careMovingDot {
   opacity: 0;
-  transform: translate(-50%, -50%);
   background: var(--diagram-gray);
 }
 

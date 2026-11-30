@@ -5,11 +5,11 @@ import { SERVICES } from "../constants";
 import styles from "./HomeContent.module.css";
 
 const careProviders = [
-  { label: "PCP", x: 22, y: 12 },
-  { label: "Lab", x: 78, y: 22 },
-  { label: "Specialist", x: 54, y: 42 },
-  { label: "Nutritionist", x: 31, y: 62 },
-  { label: "Pharmacy", x: 66, y: 81 },
+  { label: "Primary care doctor", x: 28, y: 10 },
+  { label: "Endocrinologist", x: 73, y: 28 },
+  { label: "Gastroenterologist", x: 50, y: 45 },
+  { label: "Rheumatologist", x: 29, y: 63 },
+  { label: "Neurologist", x: 69, y: 81 },
 ];
 const connections = [0, 2, 4, 1, 3, 0, 4, 3, 2, 1]
   .map(index => `${careProviders[index].x},${careProviders[index].y}`)
@@ -57,6 +57,7 @@ function CareDiagram() {
               style={{ "--node-x": `${x}%`, "--node-y": `${y}%` } as CSSProperties}
             >
               <span className={styles.careProviderLabel}>{label}</span>
+              <span className={styles.careProviderDot} aria-hidden="true" />
               <span className={styles.careMovingDot} aria-hidden="true" />
             </div>
           ))}
