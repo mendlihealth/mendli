@@ -73,6 +73,7 @@ function BookVisitLink() {
 
 function VisitComparison() {
   const fullLength = visitLengths[1].minutes;
+  const typicalVisitEnd = `${(visitLengths[0].minutes / fullLength) * 100}%`;
   return (
     <section
       id="visit"
@@ -99,12 +100,16 @@ function VisitComparison() {
                   width: `${(minutes / fullLength) * 100}%`,
                   backgroundSize: `${100 / minutes}% 100%`,
                 }}
-              />
+              >
+                {index === 1 && (
+                  <span className={styles.chartMarker} style={{ insetInlineStart: typicalVisitEnd }} />
+                )}
+              </div>
               {index === 1 && (
                 <div
                   className={styles.chartNote}
                   aria-hidden="true"
-                  style={{ marginInlineStart: `${(visitLengths[0].minutes / fullLength) * 100}%` }}
+                  style={{ marginInlineStart: typicalVisitEnd }}
                 >
                   <CornerLeftUp size={24} strokeWidth={1.6} />
                   <span>a typical visit would end here</span>
