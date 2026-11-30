@@ -99,7 +99,7 @@
 
 .visitCounter {
   display: inline-block;
-  min-width: 2.5ch;
+  min-width: 2ch;
   font-variant-numeric: tabular-nums lining-nums;
   text-align: end;
 }

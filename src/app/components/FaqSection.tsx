@@ -52,7 +52,7 @@ export function FaqSection() {
           })}
         </div>
         <p className={styles.faqContact}>
-          If your question is not answered here, write to Jenna directly at{" "}
+          If your question is not answered here, write to me directly at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </div>

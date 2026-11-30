@@ -64,9 +64,11 @@ export function VisitChart() {
       <h2 id="visit-title" className={styles.title}>
         A typical doctor&apos;s visit lasts about {typicalVisit.minutes} minutes.{" "}
         <em>
-          Your first visit with Jenna lasts{" "}
-          <span className="sr-only">{initialVisit.minutes}.</span>
-          <span className={styles.visitCounter} aria-hidden="true">{elapsedMinutes}.</span>
+          Your first visit with me lasts{" "}
+          <span className="sr-only">{initialVisit.minutes} minutes.</span>
+          <span aria-hidden="true">
+            <span className={styles.visitCounter}>{elapsedMinutes}</span>{"\u00a0"}minutes.
+          </span>
         </em>
       </h2>
       <figure

@@ -44,14 +44,14 @@ const fees = [
   {
     name: "Follow-up session",
     description:
-      "45 minutes, typically monthly. Jenna reviews labs, tracks progress and adjusts your protocol.",
+      "45 minutes, typically monthly. I review your labs, track your progress and adjust your protocol.",
     price: "$150",
     unit: "per session",
   },
   {
     name: "Concierge membership",
     description:
-      "Secure messaging between visits, priority scheduling and direct access to Jenna. Required for all clients.",
+      "Secure messaging between visits, priority scheduling and direct access to me. Required for all clients.",
     price: "$50",
     unit: "per month",
   },
@@ -77,9 +77,9 @@ function VisitComparison() {
         <VisitChart />
         <div className={styles.visitNotes}>
           <p>
-            The extra time goes to your full health timeline. Jenna reviews your history,
-            your symptoms, how you live and what you want to change, and that review
-            decides which labs are worth ordering.
+            The extra time goes to your full health timeline. I review your history,
+            your symptoms, how you live and what you want to change. That helps me decide
+            which labs are worth ordering.
           </p>
           <p>
             Mendli is out of network with insurance plans. Working outside the insurance
@@ -102,7 +102,7 @@ function AboutJenna() {
       <div className={`${styles.frame} ${styles.about}`}>
         <ProviderCard />
         <div className={styles.bio}>
-          <p className={styles.eyebrow}>A note from Jenna</p>
+          <p className={styles.eyebrow}>My story</p>
           <h2 className={`${styles.title} ${styles.bioTitle}`}>
             I did not come to functional medicine through a textbook.{" "}
             <em>I came to it through my own story.</em>
@@ -160,7 +160,7 @@ function CareProcess() {
             <h3>One practitioner handles all of it</h3>
             <p>
               There are no referral loops and your care is not split between offices.
-              Jenna does everything from ordering labs to building your protocol.
+              I&apos;ll order your labs, review the results with you, and build your care plan.
             </p>
           </div>
           <CareRoadmap />
@@ -230,10 +230,10 @@ export function HomeContent() {
       >
         <div className={`${styles.frame} ${styles.stack}`}>
           <div className={styles.splitHeading}>
-            <h2 id="investigates-title" className={styles.title}>What Mendli <em>investigates</em></h2>
+            <h2 id="investigates-title" className={styles.title}>What I <em>investigate</em></h2>
             <p>
               Most patients arrive with symptoms from more than one of these areas.
-              Jenna looks at how your body&apos;s systems interact, and she does not
+              I look at how your body&apos;s systems interact, and I do not
               treat each symptom separately.
             </p>
           </div>
@@ -256,7 +256,7 @@ export function HomeClosing() {
           Find out what is <em>actually going on.</em>
         </h2>
         <p className={styles.bookingCopy} data-geo="booking">
-          Schedule your initial assessment with Jenna. You get 90 minutes of real
+          Schedule your initial assessment with me. You get 90 minutes of real
           attention, advanced labs and the beginning of actual answers.
         </p>
         <div className={styles.bookingActions}>
@@ -276,8 +276,8 @@ export function HomeClosing() {
           className={styles.footerLogo}
         />
         <nav aria-label="Footer">
-          <a href="#about">Jenna</a>
-          <a href="#investigates">What we investigate</a>
+          <a href="#about">About me</a>
+          <a href="#investigates">What I investigate</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">Questions</a>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

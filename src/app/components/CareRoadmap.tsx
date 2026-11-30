@@ -63,9 +63,9 @@ function CareDiagram() {
         </div>
       </div>
       <div className={`${styles.careDiagramPanel} ${styles.careWithJenna}`}>
-        <p>With Jenna</p>
+        <p>With me</p>
         <div className={styles.careDiagramPlot}>
-          <div className={styles.jennaNode}><span>Jenna</span></div>
+          <div className={styles.jennaNode}><span>Me</span></div>
         </div>
       </div>
     </figure>

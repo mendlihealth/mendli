@@ -11,22 +11,22 @@ export const FAQS = [
   {
     q: "Do you take insurance?",
     a:
-      "Mendli is currently out of network with all insurance plans. This model allows Jenna to spend 60 to 90 minutes with you instead of 12, without the limits that insurance-based practices face. You receive a superbill after each visit that you can submit to your insurer for possible reimbursement, and HSA and FSA cards are accepted.",
+      "Mendli is currently out of network with all insurance plans. This model allows me to spend 60 to 90 minutes with you instead of 12, without the limits that insurance-based practices face. You receive a superbill after each visit that you can submit to your insurer for possible reimbursement, and HSA and FSA cards are accepted.",
   },
   {
     q: "Do you have a physical location?",
     a:
-      `All Mendli visits take place over secure video. You’ll need to be physically in ${SERVICE_AREA} at the time of your appointment. Lab orders are sent to your nearest lab draw center, and Jenna reviews the results with you in detail at your follow-up visit.`,
+      `All Mendli visits take place over secure video. You’ll need to be physically in ${SERVICE_AREA} at the time of your appointment. Lab orders are sent to your nearest lab draw center, and I review the results with you in detail at your follow-up visit.`,
   },
   {
     q: "Do you offer primary care?",
     a:
-      "Yes. Jenna is a Board-Certified Family Nurse Practitioner and primary care is what she trained in. She plans to offer a dedicated primary care package alongside functional health services in the future.",
+      "Yes. I’m a Board-Certified Family Nurse Practitioner and primary care is what I trained in. I plan to offer a dedicated primary care package alongside functional health services in the future.",
   },
   {
     q: "What is included with the concierge membership?",
     a:
-      "The membership costs $50 per month and includes secure messaging between visits, priority scheduling and direct access to Jenna. It is required because continuity is how functional health works, and your care does not stop between appointments.",
+      "The membership costs $50 per month and includes secure messaging between visits, priority scheduling and direct access to me. It is required because continuity is how functional health works, and your care does not stop between appointments.",
   },
   {
     q: "What is functional medicine?",
@@ -36,7 +36,7 @@ export const FAQS = [
   {
     q: "Which lab tests might be ordered?",
     a:
-      "Depending on your symptoms, Jenna may order comprehensive thyroid panels, advanced hormone testing, organic acids tests, gut microbiome analysis, food sensitivity panels, adrenal stress profiles, nutrient deficiency panels, inflammatory markers like hs-CRP and metabolic assessments that include insulin resistance markers. Every panel is chosen for your symptoms and history.",
+      "Depending on your symptoms, I may order comprehensive thyroid panels, advanced hormone testing, organic acids tests, gut microbiome analysis, food sensitivity panels, adrenal stress profiles, nutrient deficiency panels, inflammatory markers like hs-CRP and metabolic assessments that include insulin resistance markers. Every panel is chosen for your symptoms and history.",
   },
   {
     q: "How long does it take to see results?",
@@ -46,7 +46,7 @@ export const FAQS = [
   {
     q: "Is functional medicine evidence-based?",
     a:
-      "Yes. The labs Jenna orders, the supplements she recommends and the protocols she builds are grounded in published research. Functional medicine reads the same labs against optimal ranges, where conventional care compares them only with population averages.",
+      "Yes. The labs I order, the supplements I recommend and the protocols I build are grounded in published research. Functional medicine reads the same labs against optimal ranges, where conventional care compares them only with population averages.",
   },
 ];
 
@@ -55,7 +55,7 @@ export const CONDITIONS = [
     label: "Thyroid",
     name: "Thyroid and Hashimoto's",
     description:
-      "Thyroid problems are often missed by standard panels. Jenna orders comprehensive thyroid panels that include antibodies and reverse T3.",
+      "Thyroid problems are often missed by standard panels. I order comprehensive thyroid panels that include antibodies and reverse T3.",
     signs: [
       "Persistent fatigue despite sleeping enough",
       "Unexplained weight gain or difficulty losing weight",
@@ -120,7 +120,7 @@ export const CONDITIONS = [
     label: "Autoimmune",
     name: "Autoimmune conditions",
     description:
-      "When your immune system attacks your own tissue, Jenna looks for the environmental and biological triggers that are driving it.",
+      "When your immune system attacks your own tissue, I look for the environmental and biological triggers that are driving it.",
     signs: [
       "Joint pain, swelling or stiffness",
       "Skin rashes or unexplained inflammation",
@@ -138,9 +138,9 @@ export const VISIT_STEPS = [
       "You schedule your 90-minute initial assessment. Before you meet, you receive intake forms and a detailed health timeline questionnaire.",
   },
   {
-    title: "Jenna assesses the whole picture",
+    title: "I assess the whole picture",
     description:
-      "You meet by secure video to review your history, symptoms and goals. Jenna then orders the functional labs that matter for your case, sent to the lab draw center nearest you.",
+      "We meet by secure video to review your history, symptoms and goals. I then order the functional labs that matter for your case, sent to the lab draw center nearest you.",
   },
   {
     title: "You get your roadmap",
@@ -178,6 +178,6 @@ export const SERVICES = [
   {
     title: "Collaborative care",
     description:
-      "Jenna coordinates with your existing providers when it is needed, so your health team works as a team.",
+      "I coordinate with your existing providers when it is needed, so your health team works as a team.",
   },
 ];

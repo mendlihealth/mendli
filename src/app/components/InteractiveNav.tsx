@@ -105,7 +105,7 @@ export function InteractiveNav() {
             <a
               href="#what"
               className={activeSection === "what" ? "active" : ""}
-              title="View our Functional Medicine Services"
+              title="View functional medicine services"
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo("what");
