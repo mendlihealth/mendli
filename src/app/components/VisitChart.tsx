@@ -13,16 +13,16 @@ const visitLengths = [
 ];
 const typicalVisitEnd = `${(typicalVisit.minutes / initialVisit.minutes) * 100}%`;
 const fillDuration = 1800;
-const visibleThreshold = 0.15;
+const visibleThreshold = 0.5;
 
 export function VisitChart() {
-  const chartRef = useRef<HTMLElement>(null);
+  const assessmentBarRef = useRef<HTMLDivElement>(null);
   const [elapsedMinutes, setElapsedMinutes] = useState(initialVisit.minutes);
 
   useEffect(() => {
-    const chart = chartRef.current;
+    const assessmentBar = assessmentBarRef.current;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!chart || !("IntersectionObserver" in window) || reducedMotion.matches) return;
+    if (!assessmentBar || !("IntersectionObserver" in window) || reducedMotion.matches) return;
 
     let animationFrame = 0;
     let startedAt: number | undefined;
@@ -50,7 +50,7 @@ export function VisitChart() {
       setElapsedMinutes(initialVisit.minutes);
     }
 
-    observer.observe(chart);
+    observer.observe(assessmentBar);
     reducedMotion.addEventListener("change", finishForReducedMotion);
     return () => {
       observer.disconnect();
@@ -72,7 +72,6 @@ export function VisitChart() {
       <figure
         className={styles.chart}
         aria-label="Visit length comparison"
-        ref={chartRef}
         style={{ "--typical-visit-end": typicalVisitEnd } as CSSProperties}
       >
         {visitLengths.map(visit => {
@@ -88,6 +87,7 @@ export function VisitChart() {
               </div>
               <div
                 className={isInitial ? `${styles.chartBar} ${styles.assessmentBar}` : styles.chartBar}
+                ref={isInitial ? assessmentBarRef : undefined}
                 aria-hidden="true"
                 style={{
                   width: `${(minutes / initialVisit.minutes) * 100}%`,
