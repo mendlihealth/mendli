@@ -5,10 +5,10 @@ import {
   BOOKING_URL,
   CONTACT_EMAIL,
   SERVICE_AREA,
-  SERVICES,
   VIRTUAL_CARE_DESCRIPTION,
   VISIT_STEPS,
 } from "../constants";
+import { CareRoadmap } from "./CareRoadmap";
 import { ConditionPicker } from "./ConditionPicker";
 import { FaqSection } from "./FaqSection";
 import { ProviderCard } from "./ProviderCard";
@@ -141,7 +141,7 @@ function AboutJenna() {
 
 function CareProcess() {
   return (
-    <section id="how" className={styles.section} aria-labelledby="how-title">
+    <section id="how" className={`${styles.section} ${styles.careProcess}`} aria-labelledby="how-title">
       <div className={`${styles.frame} ${styles.stack}`}>
         <h2 id="how-title" className={styles.title}>
           What happens <em>after you book</em>
@@ -163,14 +163,7 @@ function CareProcess() {
               Jenna does everything from ordering labs to building your protocol.
             </p>
           </div>
-          <dl className={styles.servicesList}>
-            {SERVICES.map(({ title, description }) => (
-              <div key={title}>
-                <dt>{title}</dt>
-                <dd>{description}</dd>
-              </div>
-            ))}
-          </dl>
+          <CareRoadmap />
         </div>
       </div>
     </section>
