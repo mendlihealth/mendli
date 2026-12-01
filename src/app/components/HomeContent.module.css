@@ -398,7 +398,7 @@
   letter-spacing: -0.025em;
 }
 
-.condition h3 + p {
+.condition h3 ~ p {
   color: var(--muted);
   font-size: 19px;
 }

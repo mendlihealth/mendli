@@ -27,7 +27,7 @@ export function ConditionPicker() {
       <article id={panelId} className={styles.condition} aria-labelledby={`${panelId}-title`}>
         <div>
           <h3 id={`${panelId}-title`} aria-live="polite">{condition.name}</h3>
-          <p>{condition.description}</p>
+          {condition.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <div>
           <p className={styles.handwritten}>does this sound familiar?</p>

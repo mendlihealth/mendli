@@ -54,8 +54,11 @@ export const CONDITIONS = [
   {
     label: "Thyroid",
     name: "Thyroid and Hashimoto's",
-    description:
-      "Thyroid problems are often missed by standard panels. I order comprehensive thyroid panels that include antibodies and reverse T3.",
+    paragraphs: [
+      "Did you know it can take up to 10 years before standard labs show an autoimmune thyroid problem?",
+      "At Mendli, I pride myself in running a full thyroid panel plus antibodies, not just a basic TSH that tells very little.",
+      "I also look for the root causes of why Hashimoto's starts, like gut infections, viral loads (EBV), trauma, environmental exposures such as mold, and more.",
+    ],
     signs: [
       "Persistent fatigue despite sleeping enough",
       "Unexplained weight gain or difficulty losing weight",
@@ -67,8 +70,9 @@ export const CONDITIONS = [
   {
     label: "Gut health",
     name: "Gut health and digestion",
-    description:
+    paragraphs: [
       "Your gut is connected to immunity, mood, hormones and energy. Testing shows what is really going on there.",
+    ],
     signs: [
       "Bloating, gas or abdominal discomfort after meals",
       "Irregular bowel movements with IBS-like symptoms",
@@ -80,8 +84,9 @@ export const CONDITIONS = [
   {
     label: "Hormones",
     name: "Hormonal imbalance",
-    description:
+    paragraphs: [
       "Hormones affect every system in the body. This covers PCOS, perimenopause and estrogen dominance, with testing that other practices skip.",
+    ],
     signs: [
       "Irregular or painful menstrual cycles",
       "Mood swings, anxiety or depression",
@@ -93,8 +98,9 @@ export const CONDITIONS = [
   {
     label: "Fatigue",
     name: "Chronic fatigue and low energy",
-    description:
+    paragraphs: [
       "If you have been told that your labs are normal and you are still exhausted, there is a reason, and it can be found.",
+    ],
     signs: [
       "Exhaustion that does not improve with rest",
       "Needing caffeine to function through the day",
@@ -106,8 +112,9 @@ export const CONDITIONS = [
   {
     label: "Brain fog",
     name: "Brain fog and cognitive issues",
-    description:
+    paragraphs: [
       "Poor focus, memory lapses and mental sluggishness are symptoms with identifiable causes. They are more than stress.",
+    ],
     signs: [
       "Difficulty concentrating or completing tasks",
       "Forgetting words mid-sentence",
@@ -119,8 +126,9 @@ export const CONDITIONS = [
   {
     label: "Autoimmune",
     name: "Autoimmune conditions",
-    description:
+    paragraphs: [
       "When your immune system attacks your own tissue, I look for the environmental and biological triggers that are driving it.",
+    ],
     signs: [
       "Joint pain, swelling or stiffness",
       "Skin rashes or unexplained inflammation",
