@@ -494,26 +494,25 @@ a {
   position: absolute;
   z-index: 0;
   pointer-events: none;
-  opacity: .72;
-  filter: blur(7px);
+  opacity: .8;
 }
 
 .hero-blob-sage {
-  top: clamp(-210px, -14vw, -80px);
-  left: clamp(-210px, -12vw, -100px);
-  width: clamp(250px, 44vw, 670px);
+  top: -20.5vw;
+  left: -28vw;
+  width: 60vw;
   aspect-ratio: 1.34;
   border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
-  background: #dde3d3;
+  background: #d5ddc8;
 }
 
 .hero-blob-sand {
-  right: clamp(-160px, -9vw, -78px);
-  bottom: clamp(-178px, -11vw, -85px);
-  width: clamp(205px, 32vw, 490px);
+  right: -32vw;
+  bottom: -25vw;
+  width: 70vw;
   aspect-ratio: 1.22;
   border-radius: 46% 54% 68% 32% / 58% 43% 57% 42%;
-  background: #eadfd2;
+  background: #e8d9c8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -747,6 +746,24 @@ a {
   color: var(--clay);
   margin-bottom: 32px;
   animation: rise .9s cubic-bezier(.22, 1, .36, 1) .2s both;
+}
+
+.hero-heading-lead {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-heading-lead::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: .2em;
+  left: calc(100% + clamp(6px, .9vw, 13px));
+  width: clamp(10px, 1.25vw, 17px);
+  aspect-ratio: 1;
+  background: #c98b6b;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  pointer-events: none;
 }
 
 .hero h1 em {

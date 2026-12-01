@@ -32,7 +32,7 @@ export default function Home() {
           {/* Content — all text server-rendered */}
           <div className="hero-center">
             <h1>
-              Your health,<br />
+              <span className="hero-heading-lead">Your health,</span><br />
               <TypewriterText />
               {/* sr-only fallback: crawlers and screen readers see all keywords */}
               <span className="sr-only">
