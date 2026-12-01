@@ -110,18 +110,13 @@ export const CONDITIONS = [
     ],
   },
   {
-    label: "Brain fog",
-    name: "Brain fog and cognitive issues",
+    label: "Lyme disease",
+    name: "Lyme disease",
     paragraphs: [
-      "Poor focus, memory lapses and mental sluggishness are symptoms with identifiable causes. They are more than stress.",
+      "Did you know a standard Western blot can miss nearly 50% of infections? It can miss both acute and chronic Lyme, and it doesn't test for co-infections like Bartonella, Babesia, Ehrlichia and others.",
+      "At Mendli, I go deeper with testing through Vibrant Labs, IGeneX, MDL and RGCC, so you get a more accurate picture.",
     ],
-    signs: [
-      "Difficulty concentrating or completing tasks",
-      "Forgetting words mid-sentence",
-      "Feeling mentally cloudy or slow",
-      "Poor short-term memory",
-      "Difficulty making decisions",
-    ],
+    signs: [],
   },
   {
     label: "Autoimmune",

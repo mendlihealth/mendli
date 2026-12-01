@@ -29,12 +29,14 @@ export function ConditionPicker() {
           <h3 id={`${panelId}-title`} aria-live="polite">{condition.name}</h3>
           {condition.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <div>
-          <p className={styles.handwritten}>does this sound familiar?</p>
-          <ul role="list">
-            {condition.signs.map((sign) => <li key={sign}>{sign}</li>)}
-          </ul>
-        </div>
+        {condition.signs.length > 0 && (
+          <div>
+            <p className={styles.handwritten}>does this sound familiar?</p>
+            <ul role="list">
+              {condition.signs.map((sign) => <li key={sign}>{sign}</li>)}
+            </ul>
+          </div>
+        )}
       </article>
     </div>
   );
