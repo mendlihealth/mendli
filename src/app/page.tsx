@@ -22,6 +22,8 @@ export default function Home() {
         >
           {/* Grain texture overlay */}
           <div className="hero-grain" aria-hidden="true" />
+          <div className="hero-blob hero-blob-sage" aria-hidden="true" />
+          <div className="hero-blob hero-blob-sand" aria-hidden="true" />
           {/* Morphing organic shape */}
           <div className="hero-morph" aria-hidden="true" />
           {/* Radial light behind text */}
