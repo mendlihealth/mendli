@@ -96,17 +96,18 @@ export const CONDITIONS = [
     ],
   },
   {
-    label: "Fatigue",
-    name: "Chronic fatigue and low energy",
+    label: "Mold",
+    name: "Mold",
     paragraphs: [
-      "If you have been told that your labs are normal and you are still exhausted, there is a reason, and it can be found.",
+      "Did you know mold can be hiding in a home or workplace even when you can't see or smell it? Long-term exposure can quietly affect your energy, brain, immune system and hormones.",
+      "At Mendli, I look at mold as a possible root cause, especially when symptoms don't add up or haven't responded to other treatment.",
     ],
     signs: [
-      "Exhaustion that does not improve with rest",
-      "Needing caffeine to function through the day",
-      "Crashing in the afternoon despite eating well",
-      "Feeling wired but tired at night",
-      "Post-exertional malaise or exercise intolerance",
+      "Fatigue that doesn't improve with rest",
+      "Brain fog and trouble concentrating",
+      "Headaches, sinus congestion or a lingering cough",
+      "Feeling worse in certain buildings or after water damage",
+      "New sensitivities to foods, smells or chemicals",
     ],
   },
   {
