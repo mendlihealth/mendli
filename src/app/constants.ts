@@ -71,14 +71,14 @@ export const CONDITIONS = [
     label: "Gut health",
     name: "Gut health and digestion",
     paragraphs: [
-      "Your gut is connected to immunity, mood, hormones and energy. Testing shows what is really going on there.",
+      "Did you know that 70-80% of your immune system lives in your gut? A gut that's out of balance can cause digestive symptoms, and it can also lead to immune imbalances throughout the body.",
     ],
     signs: [
       "Bloating, gas or abdominal discomfort after meals",
-      "Irregular bowel movements with IBS-like symptoms",
+      "Irregular bowel movements with “IBS-like” symptoms",
+      "Constipation that comes and goes",
       "Food sensitivities that seem to multiply",
       "Skin issues like acne, eczema or rosacea",
-      "Frequent infections or weakened immunity",
     ],
   },
   {
