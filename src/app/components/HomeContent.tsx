@@ -104,26 +104,28 @@ function AboutJenna() {
         <div className={styles.bio}>
           <p className={styles.eyebrow}>My story</p>
           <h2 className={`${styles.title} ${styles.bioTitle}`}>
-            I did not come to functional medicine through a textbook.{" "}
+            I didn&apos;t come to functional medicine through a textbook.{" "}
             <em>I came to it through my own story.</em>
           </h2>
           <div className={styles.bioStory} data-geo="practitioner-bio">
             <p>
-              I trained in traditional medicine and was raised in a family of physicians,
-              and I trusted the conventional model completely. Then, years ago, I began
-              experiencing severe brain fog, neuropathy, rashes and other unexplained
-              symptoms. I saw specialist after specialist, and I was given treatments that
-              never addressed the root cause.
+              I trained in conventional medicine and grew up in a family of physicians, so I trusted
+              that model completely. Then, years ago, I developed severe brain fog, neuropathy,
+              rashes, and other symptoms no one could explain. I saw specialist after specialist
+              and received treatments that never touched the root cause.
             </p>
             <p>
-              Eventually I uncovered what had been missed all along, which was significant
-              mold-related illness. That moment changed everything. It led me to functional
-              medicine, a way of practicing that looks deeper, connects the dots and asks
-              why symptoms are happening in the first place.
+              Eventually, I discovered what had been missed all along: significant mold-related
+              illness. That moment changed everything. It led me to functional medicine, an approach
+              that looks deeper, connects the dots, and asks why symptoms are happening in the first place.
             </p>
             <p>
-              I created Mendli to offer the kind of care I wish I had received: thoughtful,
-              thorough and truly personalized to you.
+              I created Mendli because I chose to find purpose in my pain. I wanted to offer the
+              kind of care I wish I&apos;d received: thoughtful, thorough, and truly personalized to you.
+            </p>
+            <p>
+              Your body isn&apos;t broken. It&apos;s sending distress signals, trying to show you
+              that something is wrong. My job is to figure out what that is.
             </p>
           </div>
           <p className={`${styles.handwritten} ${styles.signature}`}>Jenna</p>
